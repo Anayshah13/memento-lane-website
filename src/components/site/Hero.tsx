@@ -34,10 +34,10 @@ export function Hero() {
             </a>
           </div>
           <p className="text-sm text-cream/50">
-            ✓ Live 3D preview&ensp;✓ Made to order&ensp;✓ Ships in days
+            ✓ Live 3D preview&ensp;✓ Made to order&ensp;✓ Ships in 3–5 days
           </p>
         </div>
-        <div className="relative aspect-square w-full max-w-lg justify-self-center lg:aspect-[4/3]">
+        <div className="relative aspect-square w-full min-w-0 max-w-lg justify-self-center lg:aspect-[4/3]">
           <EmblemViewer
             params={{ initials: "N", name: "Nicole", font: "classic", layout: "overlap", size: "m" }}
             autoRotate

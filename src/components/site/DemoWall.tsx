@@ -37,9 +37,9 @@ export function DemoWall() {
         {DEMOS.map(({ params, note }) => (
           <div
             key={params.name}
-            className="group rounded-2xl border border-ink-700/60 bg-ink-900 p-4 transition hover:border-pink-400/40"
+            className="group min-w-0 rounded-2xl border border-ink-700/60 bg-ink-900 p-4 transition hover:border-pink-400/40"
           >
-            <div className="aspect-[4/3]">
+            <div className="aspect-[4/3] min-w-0">
               <EmblemViewer params={params} className="!h-full !w-full" />
             </div>
             <div className="flex items-center justify-between gap-3 px-2 pt-3">

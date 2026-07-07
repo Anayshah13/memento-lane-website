@@ -3,7 +3,7 @@ import { SIZES } from "../../lib/emblem/params";
 const ITEMS = [
   {
     q: "What is it made of?",
-    a: "Matte PLA+ — a sturdy, plant-based bioplastic with a soft, premium finish. It's rigid, lightweight, and made to be handled, displayed, and loved.",
+    a: "Matte PLA+ — a sturdy, plant-based bioplastic with a soft, premium finish in warm cream white. It's rigid, lightweight, and made to be handled, displayed, and loved.",
   },
   {
     q: "What sizes can I get?",

@@ -14,9 +14,11 @@ const FALLBACK_VARIANTS: ProductInfo["variants"] = [
   { id: "", size: "l", price: "49.99", currency: "USD" },
 ];
 
+// Empty name/initials by default: the CTA stays disabled until the buyer types
+// their own name, preventing accidental "Nicole" orders. Deep links still prefill.
 const DEFAULTS: EmblemParams = {
-  initials: "N",
-  name: "Nicole",
+  initials: "",
+  name: "",
   font: "classic",
   layout: "overlap",
   size: "m",
@@ -29,8 +31,8 @@ export default async function ConfigurePage({
 }) {
   const sp = await searchParams;
   const prefill = emblemParamsSchema.safeParse({
-    initials: sp.initials ?? DEFAULTS.initials,
-    name: sp.name ?? DEFAULTS.name,
+    initials: sp.initials,
+    name: sp.name,
     font: sp.font ?? DEFAULTS.font,
     layout: sp.layout ?? DEFAULTS.layout,
     size: sp.size ?? DEFAULTS.size,

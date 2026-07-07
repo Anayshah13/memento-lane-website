@@ -80,8 +80,9 @@ export function Configurator({
   }
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[3fr_2fr] lg:py-12">
-      <div className="top-20 h-[45vh] min-h-72 self-start rounded-2xl border border-ink-700/60 bg-ink-900 lg:sticky lg:h-[70vh]">
+    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-4 sm:px-6 lg:grid-cols-[3fr_2fr] lg:gap-8 lg:py-12">
+      {/* Sticky on mobile too, so the live preview stays visible while typing. */}
+      <div className="sticky top-16 z-20 h-[34vh] min-h-56 self-start rounded-2xl border border-ink-700/60 bg-ink-900 shadow-lg shadow-ink-950/60 min-w-0 lg:top-20 lg:h-[70vh]">
         <EmblemViewer
           params={ready ? params : { ...params, initials: params.initials || "A", name: params.name || "Avery" }}
           className="!h-full !w-full"
@@ -91,7 +92,7 @@ export function Configurator({
         </p>
       </div>
 
-      <div className="space-y-7 pb-24 lg:pb-0">
+      <div className="min-w-0 space-y-7 pb-28 lg:pb-0">
         <div>
           <h1 className="font-display text-3xl font-semibold">Design your emblem</h1>
           <p className="mt-1 text-sm text-cream/60">Everything updates live in the preview.</p>
@@ -200,7 +201,7 @@ export function Configurator({
 
         <div className="space-y-3 rounded-2xl border border-ink-700/60 bg-ink-900 p-5">
           <p className="text-sm text-cream/60">
-            ✓ Made to order&ensp;✓ Ships in 3–5 days&ensp;✓ Matte PLA+
+            ✓ Made to order&ensp;✓ Ships in 3–5 business days&ensp;✓ Matte PLA+
           </p>
           <button
             type="button"
@@ -208,7 +209,7 @@ export function Configurator({
             disabled={!ready || status === "submitting"}
             className="w-full rounded-full bg-pink-400 py-4 text-lg font-semibold text-ink-950 transition hover:bg-pink-300 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {status === "submitting" ? "Preparing checkout…" : `Add to cart${price ? ` — ${price}` : ""}`}
+            {status === "submitting" ? "Preparing checkout…" : `Buy now${price ? ` — ${price}` : ""}`}
           </button>
           {!ready && (
             <p className="text-center text-xs text-cream/50">
@@ -220,7 +221,22 @@ export function Configurator({
               Couldn&apos;t start checkout — your design is saved right here. Please try again.
             </p>
           )}
+          <p className="text-center text-xs text-cream/40">
+            🔒 You&apos;ll review your design at secure Shopify checkout.
+          </p>
         </div>
+      </div>
+
+      {/* Mobile: keep price + buy reachable without scrolling back down. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-700/60 bg-ink-950/90 p-3 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={addToCart}
+          disabled={!ready || status === "submitting"}
+          className="w-full rounded-full bg-pink-400 py-3 font-semibold text-ink-950 disabled:opacity-40"
+        >
+          {status === "submitting" ? "Preparing checkout…" : `Buy now${price ? ` — ${price}` : ""}`}
+        </button>
       </div>
     </div>
   );
