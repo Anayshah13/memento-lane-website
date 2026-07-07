@@ -6,11 +6,14 @@ import { useMemo } from "react";
 import type { EmblemParams } from "../../lib/emblem/params";
 import { useEmblemGeometry } from "./useEmblemGeometry";
 
-const VIEW_WIDTH = 100; // emblem is normalized to this apparent width
+const VIEW_WIDTH = 100; // emblem is normalized to fit this apparent box
+const VIEW_HEIGHT = 72;
 
 function EmblemMeshes({ params }: { params: EmblemParams }) {
   const { build } = useEmblemGeometry(params);
-  const scale = build ? VIEW_WIDTH / build.widthMm : 1;
+  const scale = build
+    ? Math.min(VIEW_WIDTH / build.widthMm, VIEW_HEIGHT / build.heightMm)
+    : 1;
   if (!build) return null;
   return (
     <group scale={scale} position-z={(-build.depthMm * scale) / 2}>

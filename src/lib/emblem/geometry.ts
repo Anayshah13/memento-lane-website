@@ -95,8 +95,8 @@ export function buildEmblem(params: EmblemParams, fonts: EmblemFonts): EmblemBui
       12,
     );
     const barWidth = Math.max(initials.width * 1.05, name.width * 1.25);
-    const barHeight = Math.max(name.height * 1.45, 0.16 * iHeight);
-    const prot = 0.05 * iHeight;
+    const barHeight = Math.max(name.height * 1.3, 0.14 * iHeight);
+    const prot = 0.12 * iHeight;
 
     const bar = new THREE.ExtrudeGeometry(roundedBarShape(barWidth, barHeight), {
       depth: iDepth,
