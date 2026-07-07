@@ -8,6 +8,8 @@ const params: EmblemParams = {
   font: "script",
   layout: "overlap",
   size: "m",
+  color: "cream",
+  nameColor: "ink",
 };
 const secret = "test-secret";
 

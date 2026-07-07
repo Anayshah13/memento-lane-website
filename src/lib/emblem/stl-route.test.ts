@@ -10,6 +10,8 @@ const params: EmblemParams = {
   font: "script",
   layout: "overlap",
   size: "m",
+  color: "cream",
+  nameColor: "ink",
 };
 const SECRET = "route-test-secret";
 

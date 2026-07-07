@@ -11,6 +11,14 @@ export async function GET(request: NextRequest): Promise<Response> {
     font: q.get("font"),
     layout: q.get("layout"),
     size: q.get("size"),
+    color: q.get("color") ?? undefined,
+    nameColor: q.get("nameColor") ?? undefined,
+    namePositionMm: q.get("namePositionMm") ?? undefined,
+    holeDepthMm: q.get("holeDepthMm") ?? undefined,
+    nameHeightMm: q.get("nameHeightMm") ?? undefined,
+    toleranceMm: q.get("toleranceMm") ?? undefined,
+    extraCutMm: q.get("extraCutMm") ?? undefined,
+    topper: q.get("topper") ?? undefined,
   });
   if (!parsed.success) {
     return Response.json(

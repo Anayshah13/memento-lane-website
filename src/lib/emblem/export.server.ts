@@ -1,9 +1,10 @@
-import Module, { type ManifoldToplevel } from "manifold-3d";
-import type * as THREE from "three";
-import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+import Module, { type ManifoldToplevel } from "manifold-3d/manifold.js";
+import { engraveEmblem, geometryToSoup, inlaySoups, type TriSoup } from "./engrave";
 import { loadFontServer } from "./fonts.server";
-import { buildEmblem } from "./geometry";
-import type { EmblemParams } from "./params";
+import { buildEmblem, resolveEmblemFonts } from "./geometry";
+import { TOPPERS, type EmblemParams, type FontId } from "./params";
+import { buildTopperGeometry } from "./topper";
+import { loadTopperServer } from "./topper.server";
 
 let wasmPromise: Promise<ManifoldToplevel> | undefined;
 
@@ -17,60 +18,61 @@ function manifoldModule(): Promise<ManifoldToplevel> {
   return wasmPromise;
 }
 
-interface TriSoup {
-  verts: Float32Array;
-  stride: number;
-  tris: Uint32Array;
+export interface EmblemExportParts {
+  /** Engraved initials / nameplate (body filament). */
+  body: Uint8Array;
+  /** Name insert that fits the cavity (name filament). */
+  inlay: Uint8Array;
 }
 
-function geometryToSoup(geom: THREE.BufferGeometry): TriSoup {
-  const indexed = mergeVertices(geom);
+async function loadAllFonts() {
+  const ids: FontId[] = ["classic", "script", "modern"];
+  const loaded = await Promise.all(ids.map((id) => loadFontServer(id)));
+  return Object.fromEntries(ids.map((id, i) => [id, loaded[i]!])) as Record<FontId, Awaited<ReturnType<typeof loadFontServer>>>;
+}
+
+async function buildEmblemSoups(params: EmblemParams) {
+  const wasm = await manifoldModule();
+  const fonts = await loadAllFonts();
+  const build = buildEmblem(params, resolveEmblemFonts(params, fonts));
+  const { soup, fallbacks } = engraveEmblem(wasm, build);
+
+  // Topper is a separate shell resting on top — slicers fuse the overlap.
+  const topperFile = TOPPERS[params.topper ?? "none"].file;
+  const topperSoups: TriSoup[] = [];
+  if (topperFile) {
+    const mesh = await loadTopperServer(topperFile);
+    topperSoups.push(
+      geometryToSoup(
+        buildTopperGeometry(mesh, {
+          widthMm: build.widthMm,
+          heightMm: build.heightMm,
+          depthMm: build.depthMm,
+        }),
+      ),
+    );
+  }
   return {
-    verts: new Float32Array(indexed.getAttribute("position").array),
-    stride: 3,
-    tris: new Uint32Array(indexed.getIndex()!.array),
+    bodySoups: [soup, ...fallbacks, ...topperSoups],
+    inlaySoups: inlaySoups(build),
   };
+}
+
+export async function exportEmblemParts(
+  params: EmblemParams,
+  format: "stl" | "obj",
+): Promise<EmblemExportParts> {
+  const { bodySoups, inlaySoups: inlays } = await buildEmblemSoups(params);
+  const write = format === "stl" ? writeBinaryStl : writeObj;
+  return { body: write(bodySoups), inlay: write(inlays) };
 }
 
 export async function exportEmblem(
   params: EmblemParams,
   format: "stl" | "obj",
 ): Promise<Uint8Array> {
-  const wasm = await manifoldModule();
-  const [display, script] = await Promise.all([
-    loadFontServer(params.font),
-    loadFontServer("script"),
-  ]);
-  const { parts } = buildEmblem(params, { display, script });
-
-  const manifolds: InstanceType<ManifoldToplevel["Manifold"]>[] = [];
-  const fallbacks: TriSoup[] = [];
-  for (const part of parts) {
-    const soup = geometryToSoup(part);
-    try {
-      const mesh = new wasm.Mesh({ numProp: 3, vertProperties: soup.verts, triVerts: soup.tris });
-      mesh.merge();
-      manifolds.push(new wasm.Manifold(mesh));
-    } catch {
-      // Non-manifold part: ship it as its own shell — slicers union overlapping shells.
-      fallbacks.push(soup);
-    }
-  }
-
-  const soups: TriSoup[] = [];
-  if (manifolds.length > 0) {
-    const union = manifolds.length > 1 ? wasm.Manifold.union(manifolds) : manifolds[0];
-    const mesh = union.getMesh();
-    soups.push({
-      verts: new Float32Array(mesh.vertProperties),
-      stride: mesh.numProp,
-      tris: new Uint32Array(mesh.triVerts),
-    });
-    union.delete();
-  }
-  if (manifolds.length > 1) for (const m of manifolds) m.delete();
-  soups.push(...fallbacks);
-
+  const { bodySoups, inlaySoups: inlays } = await buildEmblemSoups(params);
+  const soups = [...bodySoups, ...inlays];
   return format === "stl" ? writeBinaryStl(soups) : writeObj(soups);
 }
 

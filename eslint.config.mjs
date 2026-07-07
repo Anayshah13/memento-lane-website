@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     ".cursor/**",
     ".entire/**",
     ".context/**",
+    // Vendored WASM glue + static assets:
+    "public/**",
   ]),
 ]);
 

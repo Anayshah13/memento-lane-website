@@ -1,27 +1,62 @@
 "use client";
 
-import { OrbitControls } from "@react-three/drei";
+import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useMemo } from "react";
-import type { EmblemParams } from "../../lib/emblem/params";
+import * as THREE from "three";
+import { COLORS, type EmblemParams } from "../../lib/emblem/params";
 import { useEmblemGeometry } from "./useEmblemGeometry";
 
-const VIEW_WIDTH = 100; // emblem is normalized to fit this apparent box
+const VIEW_WIDTH = 100;
 const VIEW_HEIGHT = 72;
 
 function EmblemMeshes({ params }: { params: EmblemParams }) {
-  const { build } = useEmblemGeometry(params);
-  const scale = build
-    ? Math.min(VIEW_WIDTH / build.widthMm, VIEW_HEIGHT / build.heightMm)
-    : 1;
-  if (!build) return null;
+  const { preview } = useEmblemGeometry(params);
+  const bodyHex = COLORS[params.color].hex;
+  const nameHex = COLORS[params.nameColor].hex;
+
+  // Fit the whole composition (body + inlay + topper) so a tall topper never clips.
+  const fit = useMemo(() => {
+    if (!preview) return null;
+    const box = new THREE.Box3();
+    for (const g of [preview.body, preview.inlay, preview.topper]) {
+      if (!g) continue;
+      g.computeBoundingBox();
+      box.union(g.boundingBox!);
+    }
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const scale = Math.min(VIEW_WIDTH / size.x, VIEW_HEIGHT / size.y);
+    return { scale, center };
+  }, [preview]);
+
+  if (!preview || !fit) return null;
+
   return (
-    <group scale={scale} position-z={(-build.depthMm * scale) / 2}>
-      {build.parts.map((geometry, i) => (
-        <mesh key={i} geometry={geometry}>
-          <meshStandardMaterial color="#f2f0ec" roughness={0.38} metalness={0.05} />
+    <group
+      scale={fit.scale}
+      position={[-fit.center.x * fit.scale, -fit.center.y * fit.scale, -fit.center.z * fit.scale]}
+    >
+      <mesh geometry={preview.body} castShadow receiveShadow>
+        <meshStandardMaterial color={bodyHex} roughness={0.45} metalness={0.04} />
+      </mesh>
+      {preview.inlay && (
+        <mesh geometry={preview.inlay} castShadow receiveShadow renderOrder={1}>
+          <meshStandardMaterial
+            color={nameHex}
+            roughness={0.32}
+            metalness={0.06}
+            polygonOffset
+            polygonOffsetFactor={-2}
+            polygonOffsetUnits={-2}
+          />
         </mesh>
-      ))}
+      )}
+      {preview.topper && (
+        <mesh geometry={preview.topper} castShadow receiveShadow>
+          <meshStandardMaterial color={bodyHex} roughness={0.5} metalness={0.03} />
+        </mesh>
+      )}
     </group>
   );
 }
@@ -62,23 +97,38 @@ export function EmblemCanvas({
   return (
     <Canvas
       className={className}
-      camera={{ position: [0, 15, 165], fov: 40 }}
+      camera={{ position: [0, 8, 148], fov: 36 }}
       dpr={[1, 2]}
       gl={{ antialias: true, alpha: true }}
+      shadows
     >
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[80, 120, 140]} intensity={2.2} />
-      <directionalLight position={[-100, 20, 60]} intensity={0.7} color="#ed7fb8" />
-      <directionalLight position={[40, -60, -120]} intensity={0.9} color="#8fb0ff" />
+      <ambientLight intensity={0.35} />
+      <hemisphereLight intensity={0.55} groundColor="#1a1520" color="#fff5f0" />
+      <directionalLight
+        position={[70, 90, 120]}
+        intensity={2.4}
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+      />
+      <directionalLight position={[-90, 30, 50]} intensity={0.65} color="#ed7fb8" />
+      <directionalLight position={[30, -40, -90]} intensity={0.5} color="#8fb0ff" />
       <EmblemMeshes params={params} />
+      <ContactShadows
+        position={[0, -36, 0]}
+        opacity={0.45}
+        scale={120}
+        blur={2.5}
+        far={80}
+        color="#000000"
+      />
       <OrbitControls
         enabled={interactive}
         enableZoom={false}
         enablePan={false}
         autoRotate={autoRotate}
-        autoRotateSpeed={1.4}
-        minPolarAngle={Math.PI / 4}
-        maxPolarAngle={(3 * Math.PI) / 4}
+        autoRotateSpeed={1.2}
+        minPolarAngle={Math.PI / 3.2}
+        maxPolarAngle={(2.8 * Math.PI) / 5}
       />
     </Canvas>
   );

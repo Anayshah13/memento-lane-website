@@ -39,7 +39,7 @@ export function Hero() {
         </div>
         <div className="relative aspect-square w-full min-w-0 max-w-lg justify-self-center lg:aspect-[4/3]">
           <EmblemViewer
-            params={{ initials: "N", name: "Nicole", font: "classic", layout: "overlap", size: "m" }}
+            params={{ initials: "N", name: "Nicole", font: "classic", layout: "overlap", size: "m", color: "cream", nameColor: "pink" }}
             autoRotate
             interactive={false}
             className="!h-full !w-full"

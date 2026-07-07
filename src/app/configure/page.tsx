@@ -22,6 +22,9 @@ const DEFAULTS: EmblemParams = {
   font: "classic",
   layout: "overlap",
   size: "m",
+  color: "cream",
+  nameColor: "ink",
+  topper: "none",
 };
 
 export default async function ConfigurePage({
@@ -36,6 +39,9 @@ export default async function ConfigurePage({
     font: sp.font ?? DEFAULTS.font,
     layout: sp.layout ?? DEFAULTS.layout,
     size: sp.size ?? DEFAULTS.size,
+    color: sp.color ?? DEFAULTS.color,
+    nameColor: sp.nameColor ?? DEFAULTS.nameColor,
+    topper: sp.topper ?? DEFAULTS.topper,
   });
 
   let variants = FALLBACK_VARIANTS;

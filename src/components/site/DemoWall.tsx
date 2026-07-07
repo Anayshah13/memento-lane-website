@@ -4,19 +4,19 @@ import { EmblemViewer } from "../emblem/EmblemViewer";
 
 const DEMOS: Array<{ params: EmblemParams; note: string }> = [
   {
-    params: { initials: "A", name: "Amara", font: "classic", layout: "overlap", size: "m" },
-    note: "Classic serif, name across the initial",
+    params: { initials: "A", name: "Amara", font: "classic", layout: "overlap", size: "m", color: "pink", nameColor: "cream" },
+    note: "Classic serif, name engraved in the initial",
   },
   {
-    params: { initials: "J", name: "Jonah", font: "script", layout: "overlap", size: "m" },
+    params: { initials: "J", name: "Jonah", font: "script", layout: "overlap", size: "m", color: "cream", nameColor: "plum" },
     note: "Signature script, all flow",
   },
   {
-    params: { initials: "M", name: "Mia", font: "modern", layout: "stacked", size: "m" },
+    params: { initials: "M", name: "Mia", font: "modern", layout: "stacked", size: "m", color: "chartreuse", nameColor: "ink" },
     note: "Modern sans on a nameplate",
   },
   {
-    params: { initials: "R", name: "Ravi", font: "classic", layout: "stacked", size: "m" },
+    params: { initials: "R", name: "Ravi", font: "classic", layout: "stacked", size: "m", color: "plum", nameColor: "chartreuse" },
     note: "Serif initials, standing tall",
   },
 ];

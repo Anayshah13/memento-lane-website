@@ -27,7 +27,7 @@ function cartRequest(body: unknown) {
   });
 }
 
-const validParams = { initials: "N", name: "Nicole", font: "script", layout: "overlap", size: "m" };
+const validParams = { initials: "N", name: "Nicole", font: "script", layout: "overlap", size: "m", color: "pink", nameColor: "ink" };
 
 beforeAll(() => {
   process.env.SHOPIFY_STORE_DOMAIN = "test.myshopify.com";
@@ -71,7 +71,11 @@ describe("POST /api/cart", () => {
     const attrs = Object.fromEntries(line.attributes.map((a: { key: string; value: string }) => [a.key, a.value]));
     expect(attrs.Initials).toBe("N");
     expect(attrs.Name).toBe("Nicole");
+    expect(attrs.Color).toBe("Candy Pink");
+    expect(attrs["Name color"]).toBe("Ink Black");
     expect(attrs._STL).toContain("/api/stl?");
+    expect(attrs._STL).toContain("color=pink");
+    expect(attrs._STL).toContain("nameColor=ink");
     expect(attrs._STL).toContain("token=");
   });
 

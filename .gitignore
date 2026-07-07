@@ -20,6 +20,10 @@
 # production
 /build
 
+# generated STLs
+/outputs/*
+!/outputs/.gitkeep
+
 # misc
 .DS_Store
 *.pem

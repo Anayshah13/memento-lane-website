@@ -4,13 +4,17 @@ import { Pacifico, Playfair_Display, Poppins } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import {
   canonicalQuery,
+  COLORS,
   FONTS,
   LAYOUTS,
   SIZES,
+  TOPPERS,
+  type ColorId,
   type EmblemParams,
   type FontId,
   type LayoutId,
   type SizeId,
+  type TopperId,
 } from "../../lib/emblem/params";
 import type { ProductInfo } from "../../lib/shopify/storefront";
 import { EmblemViewer } from "../emblem/EmblemViewer";
@@ -50,7 +54,11 @@ export function Configurator({
   }, [params]);
 
   const variant = variants.find((v) => v.size === params.size);
-  const price = variant ? formatPrice(variant.price, variant.currency) : "";
+  const topperPrice = TOPPERS[params.topper ?? "none"].priceUsd;
+  const currency = variant?.currency ?? "USD";
+  const price = variant
+    ? formatPrice(String(Number(variant.price) + topperPrice), currency)
+    : "";
   const ready = params.initials.length > 0 && params.name.length > 0;
 
   const set = <K extends keyof EmblemParams>(key: K, value: EmblemParams[K]) => {
@@ -170,6 +178,52 @@ export function Configurator({
         </fieldset>
 
         <fieldset>
+          <legend className="mb-2 text-sm font-medium text-cream/80">Body color</legend>
+          <div className="flex flex-wrap gap-3">
+            {(Object.keys(COLORS) as ColorId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => set("color", id)}
+                aria-pressed={params.color === id}
+                aria-label={COLORS[id].label}
+                title={COLORS[id].label}
+                className={`h-10 w-10 rounded-full border-2 transition ${
+                  params.color === id
+                    ? "scale-110 border-cream"
+                    : "border-ink-700 hover:border-cream/50"
+                }`}
+                style={{ backgroundColor: COLORS[id].hex }}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-cream/50">{COLORS[params.color].label}</p>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium text-cream/80">Name color</legend>
+          <div className="flex flex-wrap gap-3">
+            {(Object.keys(COLORS) as ColorId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => set("nameColor", id)}
+                aria-pressed={params.nameColor === id}
+                aria-label={COLORS[id].label}
+                title={COLORS[id].label}
+                className={`h-10 w-10 rounded-full border-2 transition ${
+                  params.nameColor === id
+                    ? "scale-110 border-cream"
+                    : "border-ink-700 hover:border-cream/50"
+                }`}
+                style={{ backgroundColor: COLORS[id].hex }}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-cream/50">{COLORS[params.nameColor].label}</p>
+        </fieldset>
+
+        <fieldset>
           <legend className="mb-2 text-sm font-medium text-cream/80">Size</legend>
           <div className="grid grid-cols-3 gap-3">
             {(Object.keys(SIZES) as SizeId[]).map((id) => {
@@ -196,6 +250,32 @@ export function Configurator({
                 </button>
               );
             })}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium text-cream/80">
+            Add a friend on top <span className="text-cream/40">(optional)</span>
+          </legend>
+          <div className="grid grid-cols-2 gap-3">
+            {(Object.keys(TOPPERS) as TopperId[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => set("topper", id)}
+                aria-pressed={(params.topper ?? "none") === id}
+                className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition ${
+                  (params.topper ?? "none") === id
+                    ? "border-pink-400 bg-pink-400/10"
+                    : "border-ink-700 bg-ink-900 hover:border-ink-700/30"
+                }`}
+              >
+                <span className="text-sm">{TOPPERS[id].label}</span>
+                {TOPPERS[id].priceUsd > 0 && (
+                  <span className="text-xs text-pink-400">+${TOPPERS[id].priceUsd}</span>
+                )}
+              </button>
+            ))}
           </div>
         </fieldset>
 

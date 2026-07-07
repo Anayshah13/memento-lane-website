@@ -8,6 +8,8 @@ const base: EmblemParams = {
   font: "script",
   layout: "overlap",
   size: "m",
+  color: "cream",
+  nameColor: "ink",
 };
 
 function stlTriangleCount(bytes: Uint8Array): number {
@@ -40,5 +42,11 @@ describe("exportEmblem", () => {
     const a = await exportEmblem(base, "stl");
     const b = await exportEmblem(base, "stl");
     expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
+  });
+
+  it("adds the topper shell when an animal is selected", async () => {
+    const plain = stlTriangleCount(await exportEmblem(base, "stl"));
+    const withDog = stlTriangleCount(await exportEmblem({ ...base, topper: "dog" }, "stl"));
+    expect(withDog).toBeGreaterThan(plain + 10000); // dog mesh ≈ 14k tris
   });
 });
