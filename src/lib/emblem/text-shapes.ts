@@ -30,7 +30,7 @@ export function textToShapes(
   }
   const box = path.getBoundingBox();
   return {
-    shapes: shapePath.toShapes(true),
+    shapes: shapePath.toShapes(),
     width: box.x2 - box.x1,
     height: box.y2 - box.y1,
   };
