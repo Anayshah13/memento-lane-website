@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent tooling bundles, not app code:
+    ".claude/**",
+    ".agents/**",
+    ".cursor/**",
+    ".entire/**",
+    ".context/**",
+    // Vendored WASM glue + static assets:
+    "public/**",
   ]),
 ]);
 
