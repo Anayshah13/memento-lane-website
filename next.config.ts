@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["manifold-3d"],
+  devIndicators: { position: "top-left" },
   turbopack: { root: __dirname },
 };
 

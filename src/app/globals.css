@@ -1,27 +1,536 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #141414;
-  --color-ink-900: #191919;
-  --color-ink-800: #2c2c2c;
-  --color-ink-700: #3a3a3a;
-  --color-pink-400: #ed7fb8;
-  --color-pink-300: #f4a5cc;
-  --color-chartreuse-400: #bbe331;
-  --color-plum-500: #703f93;
-  --color-green-600: #10865c;
-  --color-cream: #f7f3ee;
-  --font-display: var(--font-fraunces);
-  --font-body: var(--font-dm-sans);
+  /* Official Memento Lane Brand Palette — Pink Packaging Edition */
+  --color-graphite: #2c2c2c;
+  --color-graphite-soft: #433e3a;
+  --color-graphite-muted: #5e5552;
+  --color-dusty-rose: #c97e87;
+  --color-dusty-rose-dark: #a65c66;
+  --color-cotton-rose: #daadac;
+  --color-powder-petal: #eadcd1;
+  --color-powder-soft: #f5e6e4;
+  --color-blush-bg: #f9eeec;
+  --color-blush-deep: #f4dfdc;
+  --color-parchment: #f7f1ec;
+  --color-linen: #fffaf8;
+  --color-muted-teal: #81b9a6;
+  --color-deep-teal: #2e6056;
+  --color-deep-teal-hover: #244d45;
+  --color-terracotta: #b85d43;
+  --color-terracotta-dark: #974832;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+
+  /* Emil Kowalski custom easing curves */
+  --ease-out-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-smooth: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 body {
-  background: var(--color-ink-950);
-  color: var(--color-cream);
+  background-color: var(--color-blush-bg);
+  color: var(--color-graphite);
   font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-pink-400);
-  color: var(--color-ink-950);
+  background-color: var(--color-cotton-rose);
+  color: var(--color-graphite);
+}
+
+@font-face {
+  font-family: "Memento Script";
+  src: url("/fonts/script.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --font-script: "Memento Script", cursive;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2.5px solid var(--color-deep-teal);
+    outline-offset: 3px;
+  }
+}
+
+/* Tactile button & card polish */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out-snappy),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms var(--ease-out-snappy);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-press:hover {
+    transform: translateY(-1px);
+  }
+  .btn-press:active {
+    transform: scale(0.97) translateY(0);
+  }
+
+  .card-lift {
+    transition:
+      transform 280ms var(--ease-out-snappy),
+      box-shadow 280ms var(--ease-out-snappy),
+      border-color 220ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px -22px rgba(166, 92, 102, 0.28);
+  }
+
+  .media-zoom {
+    transition: transform 440ms var(--ease-out-snappy);
+  }
+  .group:hover .media-zoom {
+    transform: scale(1.04);
+  }
+
+  .link-draw {
+    position: relative;
+  }
+  .link-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease-out-snappy);
+  }
+  .link-draw:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Staggered hero entrance (GPU transform + opacity only) */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: riseIn 560ms var(--ease-out-snappy) forwards;
+}
+.hero-rise-1 {
+  animation-delay: 40ms;
+}
+.hero-rise-2 {
+  animation-delay: 110ms;
+}
+.hero-rise-3 {
+  animation-delay: 190ms;
+}
+
+/* Name, gift mark and blobs hop in from the first paint */
+@keyframes hopIn {
+  from {
+    opacity: 0;
+    transform: translateY(55%) rotate(9deg) scale(0.7);
+  }
+}
+@keyframes blobIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-40deg);
+  }
+}
+.letter-in {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hopIn 720ms cubic-bezier(0.34, 1.7, 0.5, 1) backwards;
+}
+.mark-in {
+  transform-origin: 50% 100%;
+  animation: hopIn 820ms cubic-bezier(0.34, 1.8, 0.5, 1) backwards;
+}
+.blob-in {
+  animation: blobIn 1000ms cubic-bezier(0.34, 1.35, 0.5, 1) backwards;
+}
+
+/* Hidden until the script drops them in. If it never loads, they show after 4s */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage-drop {
+    visibility: hidden;
+    animation: showStage 0s 4s forwards;
+  }
+}
+@keyframes showStage {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Off-main-thread craft marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Phone menu opens using CSS grid rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out-snappy);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Packaging line-art graffiti, kept faint behind content */
+.graffiti::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none'%3E%3Cg stroke-linecap='round' stroke-linejoin='round' stroke-width='1.55'%3E%3C!-- Gift box pink --%3E%3Cg transform='translate(24 28) rotate(-8)' stroke='%23D69EA6'%3E%3Crect x='0' y='10' width='28' height='22' rx='2'/%3E%3Crect x='-2' y='6' width='32' height='5' rx='1'/%3E%3Cline x1='14' y1='6' x2='14' y2='32'/%3E%3Cpath d='M14 6 C8 -2 2 1 8 6'/%3E%3Cpath d='M14 6 C20 -2 26 1 20 6'/%3E%3C/g%3E%3C!-- Shopping bag teal --%3E%3Cg transform='translate(114 22) rotate(7)' stroke='%2381B9A6'%3E%3Cpath d='M2 10 L26 10 L28 34 L0 34 Z'/%3E%3Cpath d='M8 10 C8 2 20 2 20 10'/%3E%3Cpath d='M14 26 C9 22 9 17 14 20 C19 17 19 22 14 26 Z'/%3E%3C/g%3E%3C!-- Balloon pink --%3E%3Cg transform='translate(206 20) rotate(-6)' stroke='%23D69EA6'%3E%3Cellipse cx='12' cy='14' rx='10' ry='13'/%3E%3Cpath d='M10 27 L14 27 L12 30 Z'/%3E%3Cpath d='M12 30 C16 36 8 40 12 46'/%3E%3C/g%3E%3C!-- Envelope pink --%3E%3Cg transform='translate(284 32) rotate(6)' stroke='%23D69EA6'%3E%3Crect x='0' y='0' width='32' height='22' rx='2'/%3E%3Cpath d='M0 2 L16 14 L32 2'/%3E%3C/g%3E%3C!-- Ribbon bow teal --%3E%3Cg transform='translate(60 112) rotate(-10)' stroke='%2381B9A6'%3E%3Cpath d='M16 12 C6 0 -2 10 10 16 L16 14 Z'/%3E%3Cpath d='M16 12 C26 0 34 10 22 16 L16 14 Z'/%3E%3Cpath d='M14 15 L8 28 M18 15 L24 28'/%3E%3C/g%3E%3C!-- Open gift box pink --%3E%3Cg transform='translate(154 104) rotate(8)' stroke='%23D69EA6'%3E%3Crect x='2' y='14' width='26' height='20' rx='2'/%3E%3Cpath d='M0 14 L6 4 M30 14 L24 4'/%3E%3Cpath d='M15 9 C11 5 11 1 15 4 C19 1 19 5 15 9 Z'/%3E%3C/g%3E%3C!-- Photo frame teal --%3E%3Cg transform='translate(254 108) rotate(-5)' stroke='%2381B9A6'%3E%3Crect x='0' y='0' width='30' height='28' rx='2'/%3E%3Crect x='5' y='5' width='20' height='18' rx='1'/%3E%3Cpath d='M15 19 C11 15 11 11 15 14 C19 11 19 15 15 19 Z'/%3E%3C/g%3E%3C!-- Cake slice pink --%3E%3Cg transform='translate(26 210) rotate(9)' stroke='%23D69EA6'%3E%3Cpath d='M0 14 L28 4 L32 22 L0 26 Z'/%3E%3Cline x1='0' y1='20' x2='31' y2='14'/%3E%3Ccircle cx='14' cy='7' r='2.5'/%3E%3C/g%3E%3C!-- Heart tag teal --%3E%3Cg transform='translate(120 202) rotate(-12)' stroke='%2381B9A6'%3E%3Cpath d='M0 10 L10 0 L30 0 L30 20 L10 20 Z'/%3E%3Ccircle cx='7' cy='10' r='2'/%3E%3Cpath d='M20 14 C16 11 16 7 20 9.5 C24 7 24 11 20 14 Z'/%3E%3C/g%3E%3C!-- Stacked gift teal --%3E%3Cg transform='translate(216 196) rotate(6)' stroke='%2381B9A6'%3E%3Crect x='0' y='16' width='28' height='18' rx='2'/%3E%3Crect x='6' y='6' width='16' height='10' rx='1'/%3E%3Cline x1='14' y1='6' x2='14' y2='34'/%3E%3Cpath d='M14 6 C10 1 6 3 11 6 M14 6 C18 1 22 3 17 6'/%3E%3C/g%3E%3C!-- Balloon teal --%3E%3Cg transform='translate(306 204) rotate(8)' stroke='%2381B9A6'%3E%3Cellipse cx='11' cy='12' rx='9' ry='11'/%3E%3Cpath d='M11 23 C7 29 14 33 10 39'/%3E%3C/g%3E%3C!-- Small gift pink --%3E%3Cg transform='translate(74 294) rotate(5)' stroke='%23D69EA6'%3E%3Crect x='0' y='8' width='24' height='18' rx='2'/%3E%3Cline x1='12' y1='8' x2='12' y2='26'/%3E%3Cline x1='0' y1='17' x2='24' y2='17'/%3E%3Cpath d='M12 8 C8 2 4 4 9 8 M12 8 C16 2 20 4 15 8'/%3E%3C/g%3E%3C!-- Shopping bag pink --%3E%3Cg transform='translate(178 290) rotate(-7)' stroke='%23D69EA6'%3E%3Cpath d='M2 10 L24 10 L26 32 L0 32 Z'/%3E%3Cpath d='M8 10 C8 3 18 3 18 10'/%3E%3Cpath d='M13 24 C9 21 9 16 13 19 C17 16 17 21 13 24 Z'/%3E%3C/g%3E%3C!-- Heart tag pink --%3E%3Cg transform='translate(278 292) rotate(11)' stroke='%23D69EA6'%3E%3Cpath d='M0 9 L9 0 L28 0 L28 18 L9 18 Z'/%3E%3Ccircle cx='6' cy='9' r='1.8'/%3E%3C/g%3E%3C!-- Tiny stars & sparkles --%3E%3Cpath d='M86 68 L88 73 L93 75 L88 77 L86 82 L84 77 L79 75 L84 73 Z' stroke='%23D69EA6'/%3E%3Cpath d='M178 58 L179.5 62 L183.5 63.5 L179.5 65 L178 69 L176.5 65 L172.5 63.5 L176.5 62 Z' stroke='%2381B9A6'/%3E%3Cpath d='M328 134 L329.5 138 L333.5 139.5 L329.5 141 L328 145 L326.5 141 L322.5 139.5 L326.5 138 Z' stroke='%23D69EA6'/%3E%3Cpath d='M42 164 L43.5 168 L47.5 169.5 L43.5 171 L42 175 L40.5 171 L36.5 169.5 L40.5 168 Z' stroke='%2381B9A6'/%3E%3Cpath d='M154 252 L155.5 256 L159.5 257.5 L155.5 259 L154 263 L152.5 259 L148.5 257.5 L152.5 256 Z' stroke='%23D69EA6'/%3E%3Cpath d='M254 252 L255.5 256 L259.5 257.5 L255.5 259 L254 263 L252.5 259 L248.5 257.5 L252.5 256 Z' stroke='%2381B9A6'/%3E%3Cpath d='M22 318 L23.5 322 L27.5 323.5 L23.5 325 L22 329 L20.5 325 L16.5 323.5 L20.5 322 Z' stroke='%2381B9A6'/%3E%3C!-- Tiny floating hearts --%3E%3Cpath d='M262 66 C259 63 259 59 262 61.5 C265 59 265 63 262 66 Z' stroke='%23D69EA6'/%3E%3Cpath d='M118 158 C115 155 115 151 118 153.5 C121 151 121 155 118 158 Z' stroke='%23D69EA6'/%3E%3Cpath d='M298 164 C295 161 295 157 298 159.5 C301 157 301 161 298 164 Z' stroke='%2381B9A6'/%3E%3Cpath d='M78 248 C75 245 75 241 78 243.5 C81 241 81 245 78 248 Z' stroke='%23D69EA6'/%3E%3Cpath d='M334 294 C331 291 331 287 334 289.5 C337 287 337 291 334 294 Z' stroke='%23D69EA6'/%3E%3Cpath d='M140 330 C137 327 137 323 140 325.5 C143 323 143 327 140 330 Z' stroke='%2381B9A6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 560px 560px;
+}
+/* Clear a little air around the hero title so the drawings never fight the words */
+.graffiti-hero::before {
+  mask-image: radial-gradient(ellipse 48% 26% at 50% 36%, transparent 55%, #000 100%);
+}
+@media (max-width: 767px) {
+  .graffiti::before {
+    background-size: 440px 440px;
+  }
+  .graffiti-hero::before {
+    mask-image: radial-gradient(ellipse 85% 20% at 50% 29%, transparent 60%, #000 100%);
+  }
+}
+
+/* Paper tape: torn zigzag ends, one printed pattern per strip */
+.tape-shadow {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 3px 3px rgba(94, 58, 50, 0.22));
+}
+.tape {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  padding-inline: 46px;
+  clip-path: polygon(
+    0 0, 100% 0, calc(100% - 8px) 10%, 100% 20%, calc(100% - 8px) 30%, 100% 40%, calc(100% - 8px) 50%,
+    100% 60%, calc(100% - 8px) 70%, 100% 80%, calc(100% - 8px) 90%, 100% 100%,
+    0 100%, 8px 90%, 0 80%, 8px 70%, 0 60%, 8px 50%, 0 40%, 8px 30%, 0 20%, 8px 10%
+  );
+}
+.tape-label {
+  padding: 5px 16px 6px;
+  border-radius: 4px;
+  background: var(--color-linen);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tape-stripe {
+  background: repeating-linear-gradient(-45deg, #e3a3ad 0 12px, #f3cdd2 12px 24px);
+}
+.tape-dot {
+  background: radial-gradient(circle, #fffaf8 4.5px, transparent 5px) 0 0 / 22px 22.6px #81b9a6;
+}
+.tape-gingham {
+  background:
+    linear-gradient(90deg, rgba(184, 93, 67, 0.42) 50%, transparent 50%) 0 0 / 22.6px 22.6px,
+    linear-gradient(rgba(184, 93, 67, 0.42) 50%, transparent 50%) 0 0 / 22.6px 22.6px,
+    #f8e6dc;
+}
+.tape-wave {
+  background:
+    radial-gradient(circle at 50% 100%, transparent 8px, #c97e87 8.5px 12px, transparent 12.5px) 0 0 / 24px 17px,
+    #f7dfe0;
+}
+.tape-grid {
+  background:
+    linear-gradient(90deg, #81b9a6 2px, transparent 2px) 0 0 / 17px 17px,
+    linear-gradient(#81b9a6 2px, transparent 2px) 0 0 / 17px 17px,
+    #e2f0ea;
+}
+.tape-candy {
+  background: repeating-linear-gradient(90deg, #d08a6f 0 10px, #f6e3d6 10px 20px, #eadcd1 20px 26px, #f6e3d6 26px 36px);
+}
+
+/* Picnic-cloth gingham */
+.gingham {
+  background-color: #fdf3ee;
+  background-image:
+    linear-gradient(90deg, rgba(226, 150, 160, 0.2) 50%, transparent 50%),
+    linear-gradient(rgba(226, 150, 160, 0.2) 50%, transparent 50%);
+  background-size: 64px 64px;
+}
+
+/* Hero shelf: every product is sized from the space that is left in the viewport */
+.stage {
+  container-type: size;
+}
+.stage-item {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--b);
+  height: min(var(--h) * 1cqh, var(--h) * 0.39cqw);
+  transform: translateX(-50%) rotate(var(--r, 0deg));
+}
+.stage-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 10px 10px rgba(94, 58, 50, 0.22));
+}
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .stage-item {
+    left: var(--mx, var(--x));
+    bottom: var(--mb, var(--b));
+    height: min(var(--mh, var(--h)) * 1cqh, var(--mh, var(--h)) * 1.02cqw);
+  }
+}
+
+/* Order form that slides in from the right */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.order-panel {
+  width: min(480px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  background: var(--color-blush-bg);
+  color: var(--color-graphite);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  translate: 100% 0;
+  transition:
+    translate 340ms var(--ease-drawer),
+    overlay 340ms allow-discrete,
+    display 340ms allow-discrete;
+}
+.order-panel[open] {
+  translate: 0 0;
+}
+.order-panel::backdrop {
+  background: rgba(44, 44, 44, 0.45);
+  opacity: 0;
+  transition:
+    opacity 340ms ease,
+    overlay 340ms allow-discrete,
+    display 340ms allow-discrete;
+}
+.order-panel[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .order-panel[open] {
+    translate: 100% 0;
+  }
+  .order-panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Products: 4 x 2 (2 x 4 on phones). Ideas: 3 x 2 (2 x 3 on phones). Sized so each section fits one screen */
+.fit-grid {
+  --cell: clamp(100px, (100svh - var(--fixed)) / 4, 210px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+.fit-products {
+  --fixed: 330px;
+}
+.fit-ideas {
+  --fixed: 420px;
+  --cell: clamp(110px, (100svh - var(--fixed)) / 3, 210px);
+}
+@media (min-width: 768px) {
+  .fit-grid {
+    --cell: clamp(116px, min((100svh - var(--fixed)) / 2, 21vw), 400px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px 24px;
+  }
+  .fit-products {
+    --fixed: 346px;
+  }
+  .fit-ideas {
+    --fixed: 450px;
+    --cell: clamp(150px, min((100svh - var(--fixed)) / 2, 27vw), 400px);
+    grid-template-columns: repeat(3, minmax(0, max(var(--cell), 210px)));
+    justify-content: center;
+    column-gap: clamp(20px, 3vw, 48px);
+  }
+}
+
+/* Wide screens: ideas turn into 2 x 3 with captions beside the pictures, and the title sits to their left */
+@media (min-width: 1024px) {
+  .fit-ideas {
+    --fixed: 164px;
+    --cell: clamp(110px, min((100svh - var(--fixed)) / 4, 12.75vw), 240px);
+    grid-template-columns: repeat(2, calc(var(--cell) + clamp(136px, 13vw, 190px)));
+    gap: 20px clamp(16px, 2vw, 36px);
+  }
+}
+
+/* What we make: the blob squishes under the product */
+.blob-squish {
+  transition: transform 420ms var(--ease-out-snappy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .blob-squish {
+    transform: rotate(10deg) scale(1.07, 0.98);
+  }
+}
+
+/* Gift tags swing a little on their string */
+.gift-tag {
+  transform: rotate(var(--r, 0deg));
+  transform-origin: 50% 0;
+  transition: transform 420ms var(--ease-out-snappy);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gift-tag:hover {
+    transform: rotate(calc(var(--r, 0deg) * -0.6));
+  }
+}
+
+/* One title style for every section */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-graphite);
+}
+
+/* Footer wordmark: the M prints from the base up, holds, then starts again */
+.wm-rise {
+  animation: printRise 12s linear infinite;
+}
+.wm-print {
+  animation: printFade 12s linear infinite;
+}
+.wm-head {
+  animation: printHead 12s linear infinite;
+}
+.wm-nozzle {
+  animation: nozzleTravel 1.3s ease-in-out infinite alternate;
+}
+@keyframes printRise {
+  from {
+    transform: translateY(85px);
+  }
+  62%,
+  to {
+    transform: translateY(-64px);
+  }
+}
+@keyframes printFade {
+  0%,
+  95% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes printHead {
+  0%,
+  66%,
+  to {
+    opacity: 0;
+  }
+  3%,
+  62% {
+    opacity: 1;
+  }
+}
+@keyframes nozzleTravel {
+  to {
+    transform: translateX(150px);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-rise,
+  .letter-in,
+  .mark-in,
+  .blob-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .marquee-track,
+  .wm-rise,
+  .wm-print,
+  .wm-head,
+  .wm-nozzle {
+    animation: none !important;
+  }
+  .btn-press,
+  .card-lift,
+  .media-zoom,
+  .blob-squish,
+  .gift-tag,
+  .order-panel,
+  .order-panel::backdrop,
+  .accordion-panel {
+    transition-duration: 0.01ms !important;
+  }
 }
