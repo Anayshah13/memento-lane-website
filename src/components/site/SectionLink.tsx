@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
-import { SECTIONS, type SectionSlug } from "../../lib/sections";
+import { INFO_PAGES, SECTIONS, type InfoSlug, type SectionSlug } from "../../lib/sections";
 
 /** Scrolls to a homepage section and shows its clean address, or opens that address from another page. */
 export function SectionLink({
@@ -31,6 +31,16 @@ export function SectionLink({
   return (
     <Link href={href} prefetch={false} className={className} onClick={handleClick}>
       {children ?? SECTIONS[to].label}
+    </Link>
+  );
+}
+
+/** A menu link to a homepage section or to a page of its own. */
+export function NavLink({ to, className, onClick }: { to: SectionSlug | InfoSlug; className?: string; onClick?: () => void }) {
+  if (to in SECTIONS) return <SectionLink to={to as SectionSlug} className={className} onClick={onClick} />;
+  return (
+    <Link href={`/${to}`} className={className} onClick={onClick}>
+      {INFO_PAGES[to as InfoSlug].label}
     </Link>
   );
 }

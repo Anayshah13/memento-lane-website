@@ -7,7 +7,7 @@ export function WhoWeAre() {
     <section id="about" className="overflow-hidden bg-linen py-20 sm:py-24">
       <div className="mx-auto grid max-w-[1160px] items-center gap-14 px-5 sm:px-8 md:grid-cols-2 md:gap-16">
         <div>
-          <h2 className="section-title">Who We Are</h2>
+          <h1 className="section-title">Who We Are</h1>
           <div data-m="rise" className="mt-6 max-w-[48ch] space-y-4 text-[17px] leading-relaxed text-graphite-soft">
             <p>We&apos;re a small family business in {BRAND.location}, making 3D‑printed gifts around the names, dates and people you love.</p>
             <p>

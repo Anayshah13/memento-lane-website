@@ -5,8 +5,8 @@ import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { PRINTED } from "../../lib/printed";
-import { OrderButton } from "./OrderPanel";
+import { PRINTED, type Piece } from "../../lib/printed";
+import { PhotoPopup } from "./PhotoPopup";
 import css from "./PrintedOrders.module.css";
 
 gsap.registerPlugin(useGSAP, Flip);
@@ -19,9 +19,11 @@ const FILTERS = [
 
 type Filter = (typeof FILTERS)[number]["id"];
 
-/** Every real piece on one screen. Picking a group makes its tiles fly together and grow. */
+/** Every real piece on one screen. Picking a group makes its tiles fly together and grow. A tile opens its photo. */
 export function PrintedOrders() {
   const [filter, setFilter] = useState<Filter>("all");
+  const [shown, setShown] = useState<{ piece: Piece; count: number } | null>(null);
+  const opened = useRef(0);
   const wall = useRef<HTMLUListElement>(null);
   const before = useRef<Flip.FlipState | null>(null);
 
@@ -85,7 +87,13 @@ export function PrintedOrders() {
               hidden={filter !== "all" && filter !== item.group}
               className={`${css.tile} ${item.tint ? "" : css.photo} ${item.long ? css.long : ""} ${item.stretch ? css.stretch : ""}`}
             >
-              <OrderButton idea={item.idea} label={`Order something like this: ${item.title}. ${item.alt}`} className={`group ${css.button}`}>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`View photo: ${item.title}. ${item.alt}`}
+                onClick={() => setShown({ piece: item, count: ++opened.current })}
+                className={`group cursor-zoom-in ${css.button}`}
+              >
                 <span className={css.picture} style={item.tint ? { backgroundColor: item.tint } : undefined}>
                   <Image
                     src={item.src}
@@ -96,11 +104,13 @@ export function PrintedOrders() {
                   />
                 </span>
                 <span className={css.caption}>{item.title}</span>
-              </OrderButton>
+              </button>
             </li>
           ))}
         </ul>
       </div>
+
+      <PhotoPopup request={shown} onClose={() => setShown(null)} />
     </section>
   );
 }

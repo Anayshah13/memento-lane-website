@@ -13,7 +13,7 @@ const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
 const once = (trigger: Element, start = "top 80%") => ({ trigger, start, once: true });
 
 /**
- * Entrance and scroll motion for the homepage. Sections stay plain markup and opt in with
+ * Entrance and scroll motion for the homepage and the info pages. Sections stay plain markup and opt in with
  * `data-m`. Hidden states use opacity only, so everything stays reachable by keyboard.
  */
 export function SiteMotion() {

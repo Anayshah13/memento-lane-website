@@ -340,7 +340,7 @@ body {
 }
 
 /* Order form that slides in from the right */
-html:has(dialog[open]) {
+html:has(.order-panel[open]) {
   overflow: hidden;
 }
 .order-panel {

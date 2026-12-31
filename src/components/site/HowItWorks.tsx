@@ -40,7 +40,7 @@ export function HowItWorks() {
   return (
     <section id="process" className="gingham pb-14 pt-20">
       <div className="mx-auto max-w-[1560px] px-5 sm:px-8">
-        <h2 className="section-title text-center">How It Works</h2>
+        <h1 className="section-title text-center">How It Works</h1>
 
         <div className="relative mt-8 lg:mt-6">
           {/* The string the tags hang from */}
@@ -59,7 +59,7 @@ export function HowItWorks() {
                     <span aria-hidden="true" className={`absolute left-1/2 hidden w-[3.5px] -translate-x-1/2 bg-terracotta lg:block ${i === 1 || i === 2 ? "-top-[27px] h-[45px]" : "-top-[36px] h-[54px]"}`} />
                     <div className="flex h-20 w-24 shrink-0 items-center justify-center lg:h-36 lg:w-full">{ART[i]}</div>
                     <div>
-                      <h3 className="font-display text-[1.3rem] font-semibold leading-tight lg:mt-7 lg:text-[1.75rem]">{step.title}</h3>
+                      <h2 className="font-display text-[1.3rem] font-semibold leading-tight lg:mt-7 lg:text-[1.75rem]">{step.title}</h2>
                       <p className="mt-1.5 text-[15px] leading-normal text-graphite-soft lg:text-[17px]">{step.description}</p>
                     </div>
                   </div>

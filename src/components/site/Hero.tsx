@@ -7,14 +7,16 @@ import { HeroStage, type StageItem } from "./HeroStage";
 /** Real pieces we have printed, back row first. */
 const STAGE: StageItem[] = [
   { src: "topper-ishaan", alt: "Navy cake topper reading Ishaan 25, Happy Birthday", w: 669, h: 853, x: "32%", b: "9%", size: 55, r: -4, m: { x: "16%", b: "62%", size: 28 } },
-  { src: "sagittarius", alt: "Purple Sagittarius medallion", w: 323, h: 448, x: "74.5%", b: "21%", size: 38, r: 6, m: { x: "85%", b: "65%", size: 23 } },
-  { src: "taurus", alt: "Slate Taurus medallion with a yellow bull", w: 384, h: 427, x: "81.5%", b: "9%", size: 34, r: -6, m: { x: "86%", b: "42%", size: 21 } },
+  { src: "sagittarius", alt: "Purple Sagittarius medallion", w: 323, h: 448, x: "71%", b: "21%", size: 38, r: 6, m: { x: "85%", b: "65%", size: 23 } },
+  { src: "topper-rupal", alt: "Round blue cake topper with a ballerina, reading Happy 50th Rupal", w: 574, h: 940, x: "91.5%", b: "5%", size: 68, r: 3, m: { x: "90%", b: "20%", size: 22 } },
+  { src: "taurus", alt: "Slate Taurus medallion with a yellow bull", w: 384, h: 427, x: "78%", b: "9%", size: 34, r: -6, m: { x: "86%", b: "42%", size: 21 } },
   { src: "topper-ijia", alt: "Cake topper reading Happy 16th Birthday, Dear Ijia", w: 900, h: 883, x: "50%", b: "4%", size: 68, m: { x: "52%", b: "42%", size: 45 } },
   { src: "emblem-anay", alt: "Letter A emblem with the name Anay across it", w: 715, h: 728, x: "10%", b: "3%", size: 51, r: -2, m: { x: "17%", b: "26%", size: 28 } },
   { src: "sweater-anay", alt: "Red Christmas sweater ornament with the name Anay", w: 616, h: 616, x: "21.5%", b: "2%", size: 34, r: 4, m: { x: "39%", b: "5%", size: 22 } },
-  { src: "octopus", alt: "Green jointed octopus toy", w: 865, h: 669, x: "67.5%", b: "2%", size: 37, m: { x: "69%", b: "21%", size: 21 } },
-  { src: "cube", alt: "Yellow folding fidget cube", w: 534, h: 541, x: "77%", b: "2%", size: 19, m: { x: "44%", b: "29%", size: 11 } },
+  { src: "octopus", alt: "Green jointed octopus toy", w: 865, h: 669, x: "65%", b: "2%", size: 37, m: { x: "64%", b: "21%", size: 21 } },
+  { src: "cube", alt: "Yellow folding fidget cube", w: 534, h: 541, x: "73.5%", b: "2%", size: 19, m: { x: "41%", b: "29%", size: 11 } },
   { src: "keychain-ishaan", alt: "Orange name keychain reading Ishaan", w: 690, h: 203, x: "39%", b: "2%", size: 12, r: 3, m: { x: "15%", b: "10%", size: 6 } },
+  { src: "bear", alt: "Orange knit-look bear with a white scarf", w: 332, h: 375, x: "84.5%", b: "2%", size: 32, m: { x: "65%", b: "3%", size: 17 } },
 ];
 
 export function Hero() {

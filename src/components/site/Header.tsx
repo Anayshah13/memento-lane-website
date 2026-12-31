@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { SectionSlug } from "../../lib/sections";
+import type { InfoSlug, SectionSlug } from "../../lib/sections";
 import { CloseIcon, MenuIcon } from "./Icons";
 import { Logo } from "./Logo";
 import { OrderButton } from "./OrderPanel";
-import { HomeLink, SectionLink } from "./SectionLink";
+import { HomeLink, NavLink } from "./SectionLink";
 
-const NAV_LINKS: SectionSlug[] = ["what-we-make", "faqs", "how-it-works", "who-we-are", "contact"];
+const NAV_LINKS: (SectionSlug | InfoSlug)[] = ["what-we-make", "faqs", "how-it-works", "who-we-are", "contact"];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,7 +31,7 @@ export function Header() {
 
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
             {NAV_LINKS.map((item) => (
-              <SectionLink key={item} to={item} className="link-draw text-[14px] font-medium text-graphite" />
+              <NavLink key={item} to={item} className="link-draw text-[14px] font-medium text-graphite" />
             ))}
           </nav>
 
@@ -54,7 +54,7 @@ export function Header() {
         <div id="mobile-menu" className="accordion-panel lg:hidden" data-open={menuOpen ? "true" : "false"} inert={!menuOpen}>
           <nav aria-label="Mobile" className="accordion-inner flex flex-col">
             {NAV_LINKS.map((item) => (
-              <SectionLink
+              <NavLink
                 key={item}
                 to={item}
                 onClick={() => setMenuOpen(false)}

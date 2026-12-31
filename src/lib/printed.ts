@@ -1,6 +1,6 @@
 import { TOPPERS } from "./brand";
 
-type Piece = {
+export type Piece = {
   src: string;
   title: string;
   alt: string;

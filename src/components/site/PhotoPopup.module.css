@@ -1,0 +1,65 @@
+.popup {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  border-radius: 2rem;
+  background: var(--color-linen);
+  padding: 1rem;
+  color: var(--color-graphite);
+  box-shadow: 0 30px 70px -30px rgba(90, 40, 50, 0.6);
+}
+.popup::backdrop {
+  background: rgba(60, 35, 40, 0.3);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* As big as the screen allows, with room left for the title and buttons */
+.frame {
+  --shape: 0.8;
+  position: relative;
+  width: min(100vw - 3.5rem, 36rem, (100svh - 11.5rem) * var(--shape));
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  cursor: zoom-in;
+  /* One finger still scrolls the page until the photo is zoomed */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.frame[data-long="true"] {
+  --shape: 1.6;
+  width: min(100vw - 3.5rem, 48rem, (100svh - 11.5rem) * var(--shape));
+}
+.frame[data-zoomed="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+.frame[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popup[open] {
+    animation: pop 260ms var(--ease-out-snappy);
+  }
+  .popup[open]::backdrop {
+    animation: fade 220ms ease;
+  }
+  .frame img {
+    transition: transform 260ms var(--ease-out-snappy);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

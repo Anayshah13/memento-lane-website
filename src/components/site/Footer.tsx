@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { BRAND } from "../../lib/brand";
 import { LANDING_PAGES, LANDING_SLUGS } from "../../lib/landing";
-import type { SectionSlug } from "../../lib/sections";
+import type { InfoSlug, SectionSlug } from "../../lib/sections";
 import { OrderButton } from "./OrderPanel";
-import { SectionLink } from "./SectionLink";
+import { NavLink } from "./SectionLink";
 import { StoryWordmark } from "./StoryWordmark";
 
 /** Icing running down from the section above: [gap, drip width, drip length]. */
@@ -81,7 +81,7 @@ const SHINE = DRIPS.map(([gap, , length], i) => {
   return length >= 40 ? `M${left + 11} ${COAT + 10 + length}v16` : "";
 }).join("");
 
-const LINKS: SectionSlug[] = ["what-we-make", "faqs", "how-it-works", "who-we-are"];
+const LINKS: (SectionSlug | InfoSlug)[] = ["what-we-make", "faqs", "how-it-works", "who-we-are"];
 
 const linkClass = "w-fit underline-offset-4 hover:underline";
 
@@ -118,7 +118,7 @@ export function Footer() {
         </nav>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-[16px]">
           {LINKS.map((l) => (
-            <SectionLink key={l} to={l} className={linkClass} />
+            <NavLink key={l} to={l} className={linkClass} />
           ))}
         </nav>
         <div className="flex flex-col gap-2 text-[16px]">

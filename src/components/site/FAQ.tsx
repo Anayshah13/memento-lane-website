@@ -16,7 +16,7 @@ export function FAQ() {
     <section id="faq" className="flex items-center overflow-hidden bg-[#DCEDE7] py-8 md:min-h-[80svh] md:py-8">
       <div className="mx-auto grid w-full max-w-[1160px] items-center 2xl:max-w-[1380px] gap-5 px-5 sm:px-8 md:grid-cols-12 md:gap-12">
         <div className="flex items-center justify-between md:order-2 md:col-span-5 md:flex-col md:justify-center">
-          <h2 className="section-title">FAQs</h2>
+          <h1 className="section-title">FAQs</h1>
           <div className="relative w-24 md:mt-[3svh] md:w-[clamp(200px,41svh,400px)]">
             <Blob pop shape={5} color="#F3CDD2" className="absolute -inset-[24%] w-[148%] max-w-none" />
             <div data-m="bear" className="relative">
@@ -30,7 +30,7 @@ export function FAQ() {
             const isOpen = openIndex === i;
             return (
               <div key={item.question} className="rounded-3xl bg-linen">
-                <h3>
+                <h2>
                   <button
                     type="button"
                     id={`faq-q-${i}`}
@@ -42,7 +42,7 @@ export function FAQ() {
                     {item.question}
                     <ChevronDownIcon className={`h-5 w-5 shrink-0 transition-transform duration-250 ${isOpen ? "rotate-180" : ""}`} />
                   </button>
-                </h3>
+                </h2>
                 <m.div
                   id={`faq-a-${i}`}
                   role="region"
