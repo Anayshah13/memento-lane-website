@@ -3,7 +3,7 @@ import { CopySwatch } from "../../components/site/CopySwatch";
 import { CORE_COLOURS, PAIRINGS, SUPPORTING_COLOURS, contrast } from "../../lib/palette";
 
 export const metadata: Metadata = {
-  title: "Brand Palette — Memento Lane",
+  title: "Brand Palette",
   description: "The Memento Lane colours, their hex codes and how to pair them.",
   robots: { index: false },
 };

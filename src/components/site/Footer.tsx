@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { BRAND } from "../../lib/brand";
+import { LANDING_PAGES, LANDING_SLUGS } from "../../lib/landing";
 import type { SectionSlug } from "../../lib/sections";
 import { OrderButton } from "./OrderPanel";
 import { SectionLink } from "./SectionLink";
@@ -96,8 +98,8 @@ export function Footer() {
         <path d={PALE_PATH} fill="#F5E6E4" />
       </svg>
 
-      <div className="mx-auto grid max-w-[1160px] gap-8 px-5 pt-1 sm:px-8 md:grid-cols-[1.7fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-[1160px] gap-8 px-5 pt-1 sm:px-8 sm:grid-cols-3 md:grid-cols-[1.7fr_1fr_1fr_1fr]">
+        <div className="sm:col-span-3 md:col-span-1">
           <p className="font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
             Your Memories.
             <br />
@@ -107,6 +109,13 @@ export function Footer() {
             Start an order
           </OrderButton>
         </div>
+        <nav aria-label="Gifts" className="flex flex-col gap-2 text-[16px]">
+          {LANDING_SLUGS.map((slug) => (
+            <Link key={slug} href={`/${slug}`} className={linkClass}>
+              {LANDING_PAGES[slug].label}
+            </Link>
+          ))}
+        </nav>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-[16px]">
           {LINKS.map((l) => (
             <SectionLink key={l} to={l} className={linkClass} />

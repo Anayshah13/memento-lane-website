@@ -125,17 +125,17 @@ function products() {
 
 /** Pictures are dealt onto the page like photos. */
 function ideas() {
-  const grid = document.querySelector("[data-m=ideas]");
-  if (!grid) return;
-  gsap.from(grid.children, {
-    y: 110,
-    rotation: (i) => (i % 2 ? 9 : -9),
-    scale: 0.86,
-    opacity: 0,
-    duration: 0.85,
-    ease: "back.out(1.35)",
-    stagger: 0.08,
-    scrollTrigger: once(grid, "top 78%"),
+  all("[data-m=ideas]").forEach((grid) => {
+    gsap.from(grid.children, {
+      y: 110,
+      rotation: (i) => (i % 2 ? 9 : -9),
+      scale: 0.86,
+      opacity: 0,
+      duration: 0.85,
+      ease: "back.out(1.35)",
+      stagger: 0.08,
+      scrollTrigger: once(grid, "top 78%"),
+    });
   });
 }
 

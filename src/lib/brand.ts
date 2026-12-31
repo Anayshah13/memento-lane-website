@@ -43,6 +43,7 @@ export const CATEGORIES = [
   "Cake Toppers",
   "Name Emblems",
   "Keychains",
+  "Luggage Tags",
   "Custom 3D Prints",
   "Trays",
   "Memorabilia",
@@ -78,6 +79,21 @@ export const PRODUCTS: Product[] = [
   { id: "ornament", title: "Ornaments", idea: "I'd like an ornament with the name ", blob: { shape: 2, color: "#C6E3DA" } },
   { id: "medallion", title: "Zodiac Medallions", idea: "I'd like a zodiac medallion for ", blob: { shape: 6, color: "#F6D9C9" } },
 ];
+
+/** Cake toppers we have printed. */
+export const TOPPERS = [
+  { src: "topper-hema", title: "Portrait Topper", detail: "For Hema's 50th", alt: "Red, black and white cake topper of a winking woman in a crown, reading Happy 50th Birthday, Hema jaisi koi nahi", idea: "I'd like a portrait cake topper for " },
+  { src: "topper-vikesh", title: "Cheers Topper", detail: "For Vikesh's 50th", alt: "Blue and red cake topper with a beer mug, reading Happy 50th Birthday, Cheers, Vikesh, standing on a chocolate cake", idea: "I'd like a cake topper for " },
+  { src: "topper-rupal", title: "Dancer Topper", detail: "For Rupal's 50th", alt: "Round blue cake topper with a ballerina and stars, reading Happy 50th Rupal, Our Forever Sunshine, Dance through Life", idea: "I'd like a cake topper with their hobby for " },
+  { src: "topper-ishaan", title: "Sunshine Topper", detail: "For Ishaan's 25th", alt: "Navy cake topper with a smiling sun, reading Ishaan 25, Happy Birthday, Forever Our Sunshine", idea: "I'd like a cake topper for " },
+  { src: "topper-ijia", title: "Cat Lover Topper", detail: "For Ijia's 16th", alt: "Pink and white cake topper of a girl with her cat, reading Happy 16th Birthday, Dear Ijia", idea: "I'd like a cake topper with their pet for " },
+] as const;
+
+/** Everything else we have printed. Phone numbers and surnames on the luggage tags are retouched, keep it that way. */
+export const OTHER_ORDERS = [
+  { photos: ["bear-pennant"], title: "College Bear", detail: "With a pennant and a crest", alt: "Small orange knit-look bear holding a red Cornell pennant, beside a round red and white university crest", idea: "I'd like a college bear for " },
+  { photos: ["tags-window", "tags-plane"], title: "Luggage Tags", detail: "Your name, number and city, in any design", alt: "Mint tags with an aeroplane window, and cream tags with an orange aeroplane", idea: "I'd like luggage tags for " },
+] as const;
 
 /** Personalisable pieces shown as generated concept pictures, not photos of finished orders. */
 export const GIFT_IDEAS = [

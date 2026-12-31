@@ -55,6 +55,8 @@ body {
 }
 
 :root {
+  /* Side padding used by PrintedOrders.module.css */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
   --font-script: "Memento Script", cursive;
 }
 
@@ -419,6 +421,31 @@ html:has(dialog[open]) {
     --cell: clamp(110px, min((100svh - var(--fixed)) / 4, 12.75vw), 240px);
     grid-template-columns: repeat(2, calc(var(--cell) + clamp(136px, 13vw, 190px)));
     gap: 20px clamp(16px, 2vw, 36px);
+  }
+}
+
+/* Real orders: one section per screen. --tile is the photo width, photos are 4:5, --fixed is everything that is not a photo */
+.fit-orders {
+  --gap: 16px;
+  --tile: clamp(104px, min((100svh - var(--fixed)) * 0.4, (100vw - 40px - var(--gap)) / 2), 420px);
+  --fixed: 310px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px var(--gap);
+  max-width: calc(var(--tile) * 2 + var(--gap));
+  margin-inline: auto;
+}
+.fit-orders .photo {
+  width: var(--tile);
+}
+@media (min-width: 768px) {
+  .fit-orders {
+    --gap: clamp(16px, 2vw, 32px);
+    --fixed: 290px;
+    --tile: clamp(130px, min((100svh - var(--fixed)) * 0.8, (100vw - 64px - var(--gap) * (var(--cols) - 1)) / var(--cols)), 460px);
+    max-width: none;
+    flex-wrap: nowrap;
   }
 }
 

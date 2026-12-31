@@ -1,0 +1,123 @@
+/* One screen tall. --w is a photo's width (photos are 4:5), limited by both the screen's width and height. */
+.section {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 5.25rem var(--gutter) 1.75rem;
+}
+
+/* Centres the wall in what is left, so the title and buttons never move between groups */
+.space {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.wall {
+  --cols: 3;
+  --lines: 4;
+  --caption: 0rem;
+  --gap: 0.625rem;
+  --w: min(
+    (min(100vw - 1rem, 90rem) - var(--gutter) * 2 - var(--gap) * (var(--cols) - 1)) / var(--cols),
+    ((100svh - 17rem - var(--gap) * (var(--lines) - 1)) / var(--lines) - var(--caption)) * 0.8
+  );
+  margin-top: 1.25rem;
+}
+
+/* Everything together: photos stand two rows tall, cutouts fill the gaps. The tile order in PrintedOrders.tsx packs with no holes at 3 and 6 columns */
+.all {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(var(--cols), var(--w));
+  grid-auto-rows: calc((var(--w) * 1.25 - var(--gap)) / 2);
+  gap: var(--gap);
+}
+.all .photo {
+  grid-row: span 2;
+}
+.all .long {
+  grid-column: span 2;
+}
+/* Names only show where there is room to read them */
+.caption {
+  display: none;
+}
+
+/* One group: fewer, bigger pictures with their names */
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: calc(var(--w) * var(--cols) + var(--gap) * (var(--cols) - 1) + 1px);
+}
+.group .tile {
+  width: var(--w);
+}
+/* On phones two tiles go double width, which squares off the last row */
+.group .long,
+.group .stretch {
+  width: calc(var(--w) * 2 + var(--gap));
+}
+.group .picture {
+  height: calc(var(--w) * 1.25);
+}
+.toppers {
+  --cols: 2;
+  --lines: 3;
+}
+
+.tile[hidden] {
+  display: none;
+}
+.button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+}
+.picture {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.group .caption {
+  height: 1.75rem;
+  overflow: hidden;
+  padding-top: 0.375rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 0.6rem + 0.5vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .wall {
+    --cols: 6;
+    --lines: 2;
+    --gap: 0.875rem;
+    margin-top: 1.75rem;
+  }
+  .group {
+    --cols: 5;
+    --caption: 1.75rem;
+  }
+  .group .long,
+  .group .stretch {
+    width: var(--w);
+  }
+  .group .caption {
+    display: block;
+  }
+  .toppers {
+    --lines: 1;
+  }
+}
